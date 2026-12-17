@@ -13,6 +13,8 @@
 >
 > The ID-less policy examples in `Policies/` are retained as templates, not
 > current Graph exports. Review and replace their placeholders before use.
+> Policy filenames use ` - ` between name segments; the ` - Template` suffix
+> distinguishes the ID-less high-risk agent example from its live snapshot.
 
 ---
 
