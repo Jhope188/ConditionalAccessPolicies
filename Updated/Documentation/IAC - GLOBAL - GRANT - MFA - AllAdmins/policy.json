@@ -1,70 +1,45 @@
 {
-  "Conditions": {
-    "Applications": {
-      "ApplicationFilter": {
-        "Mode": null,
-        "Rule": null
-      },
-      "ExcludeApplications": [],
-      "IncludeApplications": [
-        "All"
-      ],
-      "IncludeAuthenticationContextClassReferences": [],
-      "IncludeUserActions": []
-    },
-    "AuthenticationFlows": {
-      "TransferMethods": null
-    },
-    "ClientAppTypes": [
+  "id": "f893f39f-2ab3-4f1e-a8e1-9a2b9589a9ce",
+  "templateId": null,
+  "displayName": "IAC - GLOBAL - GRANT - MFA - AllAdmins",
+  "createdDateTime": "2026-05-04T23:43:32.0101131Z",
+  "modifiedDateTime": "2026-12-09T20:43:06.9241573Z",
+  "state": "enabledForReportingButNotEnforced",
+  "deletedDateTime": null,
+  "partialEnablementStrategy": null,
+  "sessionControls": null,
+  "conditions": {
+    "userRiskLevels": [],
+    "signInRiskLevels": [],
+    "clientAppTypes": [
       "all"
     ],
-    "ClientApplications": {
-      "ExcludeServicePrincipals": null,
-      "IncludeServicePrincipals": null,
-      "ServicePrincipalFilter": {
-        "Mode": null,
-        "Rule": null
-      }
-    },
-    "Devices": {
-      "DeviceFilter": {
-        "Mode": null,
-        "Rule": null
-      }
-    },
-    "InsiderRiskLevels": null,
-    "Locations": {
-      "ExcludeLocations": null,
-      "IncludeLocations": null
-    },
-    "Platforms": {
-      "ExcludePlatforms": null,
-      "IncludePlatforms": null
-    },
-    "ServicePrincipalRiskLevels": [],
-    "SignInRiskLevels": [],
-    "UserRiskLevels": [],
-    "Users": {
-      "ExcludeGroups": [
-        "62d67e66-2bc9-43cd-b00c-6326dae53d18",
-        "b63c3682-06c6-45f0-9692-ee76b604b4f9"
+    "platforms": null,
+    "locations": null,
+    "times": null,
+    "deviceStates": null,
+    "devices": null,
+    "clientApplications": null,
+    "agents": null,
+    "actionsAndDestinations": null,
+    "applications": {
+      "includeApplications": [
+        "All"
       ],
-      "ExcludeGuestsOrExternalUsers": {
-        "ExternalTenants": {
-          "MembershipKind": null
-        },
-        "GuestOrExternalUserTypes": null
-      },
-      "ExcludeRoles": [],
-      "ExcludeUsers": [],
-      "IncludeGroups": [],
-      "IncludeGuestsOrExternalUsers": {
-        "ExternalTenants": {
-          "MembershipKind": null
-        },
-        "GuestOrExternalUserTypes": null
-      },
-      "IncludeRoles": [
+      "excludeApplications": [],
+      "includeUserActions": [],
+      "includeAgentActions": [],
+      "includeAuthenticationContextClassReferences": [],
+      "applicationFilter": null
+    },
+    "users": {
+      "includeUsers": [],
+      "excludeUsers": [],
+      "includeGroups": [],
+      "excludeGroups": [
+        "5628ad67-f9d1-4495-abe3-99dc8f9074f1"
+      ],
+      "includeRoles": [
         "62e90394-69f5-4237-9190-012177145e10",
         "f2ef992c-3afb-46b9-b7cf-a126ee74c451",
         "e8611ab8-c189-46e8-94e1-60213ab1f814",
@@ -112,62 +87,33 @@
         "1fe13547-53f6-408d-ac04-7f8eed167b38",
         "b6a27b2b-f905-4b2e-81b5-0d90e0ef1fdb"
       ],
-      "IncludeUsers": []
+      "excludeRoles": [],
+      "includeGuestsOrExternalUsers": null,
+      "excludeGuestsOrExternalUsers": null,
+      "userFilter": null
     }
   },
-  "CreatedDateTime": "2026-05-04T23:43:32.0101131Z",
-  "Description": null,
-  "DisplayName": "IAC - GLOBAL - GRANT - MFA - AllAdmins",
-  "GrantControls": {
-    "AuthenticationStrength": {
-      "AllowedCombinations": [
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": [],
+    "customAuthenticationFactors": [],
+    "termsOfUse": [],
+    "authenticationStrength@odata.context": "https://graph.microsoft.com/beta/$metadata#identity/conditionalAccess/policies('f893f39f-2ab3-4f1e-a8e1-9a2b9589a9ce')/grantControls/authenticationStrength/$entity",
+    "authenticationStrength": {
+      "id": "00000000-0000-0000-0000-000000000004",
+      "createdDateTime": "2021-12-01T08:00:00Z",
+      "modifiedDateTime": "2021-12-01T08:00:00Z",
+      "displayName": "Phishing-resistant MFA",
+      "description": "Phishing-resistant, Passwordless methods for the strongest authentication, such as a FIDO2 security key",
+      "policyType": "builtIn",
+      "requirementsSatisfied": "mfa",
+      "allowedCombinations": [
         "windowsHelloForBusiness",
         "fido2",
-        "x509CertificateMultiFactor",
-        "temporaryAccessPassOneTime",
-        "temporaryAccessPassMultiUse"
+        "x509CertificateMultiFactor"
       ],
-      "CombinationConfigurations": [],
-      "CreatedDateTime": "2026-05-04T23:40:40.6249015Z",
-      "Description": "",
-      "DisplayName": "Modern MFA + TAP",
-      "Id": "42de22a7-5339-4a58-b560-28565d53b14d",
-      "ModifiedDateTime": "2026-05-04T23:40:40.6249015Z",
-      "PolicyType": "custom",
-      "RequirementsSatisfied": "mfa"
-    },
-    "BuiltInControls": [],
-    "CustomAuthenticationFactors": [],
-    "Operator": "OR",
-    "TermsOfUse": []
-  },
-  "Id": "f893f39f-2ab3-4f1e-a8e1-9a2b9589a9ce",
-  "ModifiedDateTime": "2026-05-06T22:19:41.8119036Z",
-  "SessionControls": {
-    "ApplicationEnforcedRestrictions": {
-      "IsEnabled": null
-    },
-    "CloudAppSecurity": {
-      "CloudAppSecurityType": null,
-      "IsEnabled": null
-    },
-    "DisableResilienceDefaults": null,
-    "PersistentBrowser": {
-      "IsEnabled": null,
-      "Mode": null
-    },
-    "SecureSignInSession": {
-      "IsEnabled": null
-    },
-    "SignInFrequency": {
-      "AuthenticationType": null,
-      "FrequencyInterval": null,
-      "IsEnabled": null,
-      "Type": null,
-      "Value": null
+      "combinationConfigurations@odata.context": "https://graph.microsoft.com/beta/$metadata#identity/conditionalAccess/policies('f893f39f-2ab3-4f1e-a8e1-9a2b9589a9ce')/grantControls/authenticationStrength/combinationConfigurations",
+      "combinationConfigurations": []
     }
-  },
-  "State": "enabled",
-  "TemplateId": null,
-  "AdditionalProperties": {}
+  }
 }

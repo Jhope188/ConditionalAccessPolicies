@@ -4,6 +4,16 @@
 **Tenant:** ConditionalAccessFans.onmicrosoft.com  
 **Total Policies:** 40
 
+> **Graph snapshots:** The 40 ID-matched policies and their documentation JSON
+> were refreshed from Microsoft Graph on December 17, 2026, and set to
+> report-only in the repository. This does not change live policies. Existing
+> filenames and documentation headings are retained where a live policy was
+> renamed; descriptions, audit findings, screenshots, and stated live states
+> may predate this refresh and should be verified before use.
+>
+> The ID-less policy examples in `Policies/` are retained as templates, not
+> current Graph exports. Review and replace their placeholders before use.
+
 ---
 
 ## Table of Contents

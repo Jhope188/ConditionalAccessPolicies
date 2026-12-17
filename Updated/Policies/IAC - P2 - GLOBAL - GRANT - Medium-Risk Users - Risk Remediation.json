@@ -1,5 +1,4 @@
 {
-  "@odata.context": "https://graph.microsoft.com/beta/$metadata#identity/conditionalAccess/policies/$entity",
   "id": "7475b373-0544-4ee8-8827-cff35009136d",
   "templateId": null,
   "displayName": "IAC - P2 - GLOBAL - GRANT - Medium-Risk Users - Risk Remediation",

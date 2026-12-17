@@ -1,125 +1,63 @@
 {
-  "Conditions": {
-    "Applications": {
-      "ApplicationFilter": {
-        "Mode": null,
-        "Rule": null
-      },
-      "ExcludeApplications": [],
-      "IncludeApplications": [
+  "id": "3e2ff4cb-9ed1-42bc-9714-c3d4abac55e2",
+  "templateId": null,
+  "displayName": "IAC - APP - BLOCK - Copilot - Exclude - AgentAdmins",
+  "createdDateTime": "2026-10-05T15:01:03.5638502Z",
+  "modifiedDateTime": "2026-11-04T13:25:05.7726396Z",
+  "state": "enabledForReportingButNotEnforced",
+  "deletedDateTime": null,
+  "partialEnablementStrategy": null,
+  "sessionControls": null,
+  "conditions": {
+    "userRiskLevels": [],
+    "signInRiskLevels": [],
+    "clientAppTypes": [
+      "all"
+    ],
+    "platforms": null,
+    "locations": null,
+    "times": null,
+    "deviceStates": null,
+    "devices": null,
+    "clientApplications": null,
+    "agents": null,
+    "actionsAndDestinations": null,
+    "applications": {
+      "includeApplications": [
         "fb8d773d-7ef8-4ec0-a117-179f88add510",
         "bb5ffd56-39eb-458c-a53a-775ba21277da"
       ],
-      "IncludeAuthenticationContextClassReferences": [],
-      "IncludeUserActions": []
+      "excludeApplications": [],
+      "includeUserActions": [],
+      "includeAgentActions": [],
+      "includeAuthenticationContextClassReferences": [],
+      "applicationFilter": null
     },
-    "AuthenticationFlows": {
-      "TransferMethods": null
-    },
-    "ClientAppTypes": [
-      "all"
-    ],
-    "ClientApplications": {
-      "ExcludeServicePrincipals": [],
-      "IncludeServicePrincipals": [],
-      "ServicePrincipalFilter": {
-        "Mode": null,
-        "Rule": null
-      }
-    },
-    "Devices": {
-      "DeviceFilter": {
-        "Mode": null,
-        "Rule": null
-      }
-    },
-    "InsiderRiskLevels": null,
-    "Locations": {
-      "ExcludeLocations": null,
-      "IncludeLocations": null
-    },
-    "Platforms": {
-      "ExcludePlatforms": null,
-      "IncludePlatforms": null
-    },
-    "ServicePrincipalRiskLevels": [],
-    "SignInRiskLevels": [],
-    "UserRiskLevels": [],
-    "Users": {
-      "ExcludeGroups": [
+    "users": {
+      "includeUsers": [
+        "All"
+      ],
+      "excludeUsers": [],
+      "includeGroups": [],
+      "excludeGroups": [
         "906da598-7690-4edd-87de-690f250eabe1",
         "5628ad67-f9d1-4495-abe3-99dc8f9074f1"
       ],
-      "ExcludeGuestsOrExternalUsers": {
-        "ExternalTenants": {
-          "MembershipKind": null
-        },
-        "GuestOrExternalUserTypes": null
-      },
-      "ExcludeRoles": [],
-      "ExcludeUsers": [],
-      "IncludeGroups": [],
-      "IncludeGuestsOrExternalUsers": {
-        "ExternalTenants": {
-          "MembershipKind": null
-        },
-        "GuestOrExternalUserTypes": null
-      },
-      "IncludeRoles": [],
-      "IncludeUsers": [
-        "All"
-      ]
+      "includeRoles": [],
+      "excludeRoles": [],
+      "includeGuestsOrExternalUsers": null,
+      "excludeGuestsOrExternalUsers": null,
+      "userFilter": null
     }
   },
-  "CreatedDateTime": "2026-10-05T15:01:03.5638502Z",
-  "Description": null,
-  "DisplayName": "IAC - APP - BLOCK - Copilot - Exclude - AgentAdmins",
-  "GrantControls": {
-    "AuthenticationStrength": {
-      "AllowedCombinations": null,
-      "CombinationConfigurations": null,
-      "CreatedDateTime": null,
-      "Description": null,
-      "DisplayName": null,
-      "Id": null,
-      "ModifiedDateTime": null,
-      "PolicyType": null,
-      "RequirementsSatisfied": null
-    },
-    "BuiltInControls": [
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
       "block"
     ],
-    "CustomAuthenticationFactors": [],
-    "Operator": "OR",
-    "TermsOfUse": []
-  },
-  "Id": "3e2ff4cb-9ed1-42bc-9714-c3d4abac55e2",
-  "ModifiedDateTime": "2026-10-06T15:37:30.2107882Z",
-  "SessionControls": {
-    "ApplicationEnforcedRestrictions": {
-      "IsEnabled": null
-    },
-    "CloudAppSecurity": {
-      "CloudAppSecurityType": null,
-      "IsEnabled": null
-    },
-    "DisableResilienceDefaults": null,
-    "PersistentBrowser": {
-      "IsEnabled": null,
-      "Mode": null
-    },
-    "SecureSignInSession": {
-      "IsEnabled": null
-    },
-    "SignInFrequency": {
-      "AuthenticationType": null,
-      "FrequencyInterval": null,
-      "IsEnabled": null,
-      "Type": null,
-      "Value": null
-    }
-  },
-  "State": "enabled",
-  "TemplateId": null,
-  "AdditionalProperties": {}
+    "customAuthenticationFactors": [],
+    "termsOfUse": [],
+    "authenticationStrength@odata.context": "https://graph.microsoft.com/beta/$metadata#identity/conditionalAccess/policies('3e2ff4cb-9ed1-42bc-9714-c3d4abac55e2')/grantControls/authenticationStrength/$entity",
+    "authenticationStrength": null
+  }
 }
