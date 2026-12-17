@@ -1,8 +1,8 @@
 # Conditional Access Policy Review
 
-**Generated:** August 28, 2026 — Updated October 30, 2026  
+**Generated:** December 17, 2026  
 **Tenant:** ConditionalAccessFans.onmicrosoft.com  
-**Total Policies:** 39
+**Total Policies:** 40
 
 ---
 
@@ -78,13 +78,15 @@
 
 35. [IAC - P2 - GLOBAL - GRANT - High-Risk Users - Risk Remediation](#iac---p2---global---grant---high-risk-users---risk-remediation)
 
-36. [IAC - P2 - GLOBAL - GRANT - EAM - High-Risk Users - Risk Remediation](#iac---p2---global---grant---eam---high-risk-users---risk-remediation)
+36. [IAC - P2 - GLOBAL - BLOCK - High-Risk Users - Guests](#iac---p2---global---block---high-risk-users---guests)
 
-37. [IAC - P2 - GLOBAL - GRANT - Medium-Risk Users - Risk Remediation](#iac---p2---global---grant---medium-risk-users---risk-remediation)
+37. [IAC - P2 - GLOBAL - GRANT - EAM - High-Risk Users - Risk Remediation](#iac---p2---global---grant---eam---high-risk-users---risk-remediation)
 
-38. [IAC - APP - BLOCK - Copilot - Exclude - AgentAdmins](#iac---app---block---copilot---exclude---agentadmins)
+38. [IAC - P2 - GLOBAL - GRANT - Medium-Risk Users - Risk Remediation](#iac---p2---global---grant---medium-risk-users---risk-remediation)
 
-39. [IAC - INTUNE - GRANT - MAM - Protection](#iac---intune---grant---mam---protection)
+39. [IAC - APP - BLOCK - Copilot - Exclude - AgentAdmins](#iac---app---block---copilot---exclude---agentadmins)
+
+40. [IAC - INTUNE - GRANT - MAM - Protection](#iac---intune---grant---mam---protection)
 
 
 ---
@@ -1248,11 +1250,12 @@ This policy directly targets that resource, ensuring all token requests to Azure
 
 **State:** Enabled  
 **Policy ID:** `544cd9ef-5e37-4568-9ad8-b8e151be1814`  
-**License Requirement:** Entra ID P2
+**License Requirement:** Entra ID P2  
+**Repository snapshot:** Report-only; live state verified 2026-12-17
 
 ## Intent
 
-Forces high-risk users (standard population) through risk remediation — a secure password change via SSPR — combined with phishing-resistant authentication and every-time re-authentication. Closes the compromise window when Entra Identity Protection flags a user as high-risk.
+Requires method-appropriate risk remediation, the `Modern MFA + TAP` authentication strength, and every-time re-authentication for high-risk users. Risk remediation is not limited to password-based users.
 
 The EAM group is excluded and handled by a companion policy using built-in MFA instead of an auth strength object.
 
@@ -1282,6 +1285,35 @@ The EAM group is excluded and handled by a companion policy using built-in MFA i
 
 ---
 
+# IAC - P2 - GLOBAL - BLOCK - High-Risk Users - Guests
+
+**State:** Enabled  
+**Policy ID:** `ec5b3e10-0e06-4bcc-89fa-f9102af68788`  
+**License Requirement:** Entra ID P2  
+**Repository snapshot:** Report-only; live state verified 2026-12-17
+
+## Intent
+
+Blocks guest and external users when user risk is high. Require risk remediation is unsupported for guest and external identities, so this policy provides a separate block control for the high-risk guest scope.
+
+## Policy Configuration
+
+| Component | Value |
+|-----------|-------|
+| **Users** | Guest and external user types |
+| **Excluded Groups** | SG-Entra-AUG-CAP-BreakglassAccounts (`5628ad67`) |
+| **Cloud Apps** | All resources |
+| **Conditions** | User risk: High, Client apps: all |
+| **Grant Controls** | Block access |
+
+## Coverage Note
+
+This policy covers high-risk guests only. The medium-risk remediation policy excludes guests, so medium-risk guests are not covered by these risk policies.
+
+![IAC - P2 - GLOBAL - BLOCK - High-Risk Users - Guests](Documentation/IAC%20-%20P2%20-%20GLOBAL%20-%20BLOCK%20-%20High-Risk%20Users%20-%20Guests/IAC%20-%20P2%20-%20GLOBAL%20-%20BLOCK%20-%20High-Risk%20Users%20-%20Guests.png)
+
+---
+
 # IAC - P2 - GLOBAL - GRANT - EAM - High-Risk Users - Risk Remediation
 
 **State:** Enabled  
@@ -1307,6 +1339,8 @@ Companion to the standard high-risk risk-remediation policy. Targets users enrol
 | **Grant Operator** | AND |
 | **Session Controls** | Sign-in frequency: Every time |
 
+The EAM group had **0 direct Guest user members** when checked in Microsoft Graph on 2026-12-17. Recheck group membership before enforcement.
+
 ## Audit Findings
 
 - ID: bb6a814e-808a-467c-9475-06f89140ce99
@@ -1321,8 +1355,10 @@ Companion to the standard high-risk risk-remediation policy. Targets users enrol
 
 # IAC - P2 - GLOBAL - GRANT - Medium-Risk Users - Risk Remediation
 
-**State:** Report-only  
-**License Requirement:** Entra ID P2
+**State:** Enabled  
+**Policy ID:** `7475b373-0544-4ee8-8827-cff35009136d`  
+**License Requirement:** Entra ID P2  
+**Repository snapshot:** Report-only; live state verified 2026-12-17
 
 ## Intent
 
@@ -1336,18 +1372,22 @@ Requires authentication strength and risk remediation for users flagged as mediu
 | Component | Value |
 |-----------|-------|
 | **Users** | All users |
-| **Excluded Groups** | SG-Entra-AUG-CAP-BreakglassAccounts (`5628ad67`), all external guest types |
+| **Excluded Groups** | SG-Entra-AUG-CAP-BreakglassAccounts (`5628ad67`) |
+| **Excluded identities** | All guest and external user types |
 | **Cloud Apps** | All resources |
 | **Conditions** | User risk: Medium, Client apps: all |
 | **Grant Controls** | 🔐 Authentication strength (Modern MFA + TAP) AND 🔑 Risk remediation |
 | **Grant Operator** | AND |
-| **Session Controls** | — |
+| **Session Controls** | Sign-in frequency: Every time |
 
 ## Audit Findings
 
 - [INFO]  Break-glass group excluded ✓
 - [MEDIUM]  All guest/external user type(s) excluded
-- [INFO]  EAM users excluded — companion EAM policy required for this user population
+
+The authentication strength allows `temporaryAccessPassMultiUse`. The prior extra group exclusion (`b63c3682`) is not present in the current live policy.
+
+> **Coverage gap:** the high-risk guest block does not cover guests at medium user risk.
 
 ![IAC - P2 - GLOBAL - GRANT - Medium-Risk Users - Risk Remediation](Documentation/IAC%20-%20P2%20-%20GLOBAL%20-%20GRANT%20-%20Medium-Risk%20Users%20-%20Risk%20Remediation/IAC%20-%20P2%20-%20GLOBAL%20-%20GRANT%20-%20Medium-Risk%20Users%20-%20Risk%20Remediation.png)
 

@@ -60,6 +60,7 @@ Custom authentication strength objects evaluate specific credential combinations
 
 - Requires **Entra ID P2** and **Identity Protection** to be enabled
 - Requires **SSPR** to be configured
+- The EAM inclusion group had **0 direct Guest user members** when checked in Microsoft Graph on 2026-12-17; recheck membership before deployment or enforcement
 - The EAM inclusion group (`8d0564e5`) must exactly match the group excluded from the companion standard policy - any user in both groups would be double-covered; any user in neither would have no risk remediation policy
 - Enable in **report-only first**, validate with Identity Protection risky users report
 - Break-glass accounts must be excluded
